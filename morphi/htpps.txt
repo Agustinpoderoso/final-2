@@ -1,0 +1,6 @@
+http://localhost/morphi/
+
+Usuario	Contraseña	   Qué ve
+mozo	mozo123	           Salón (mapa y pedidos)
+cajero	cajero123	   Solo la Caja
+cocina	cocina123	   Solo la Cocina

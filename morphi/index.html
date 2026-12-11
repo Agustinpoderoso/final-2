@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morphi Web</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ======== ENCABEZADO Y MENÚ ======== -->
+  <header id="encabezado">
+    <div class="marca">
+      <span class="marca-logo">M</span>
+      <div>
+        <h1>Morphi Web</h1>
+        <p>Sistema de comandas</p>
+      </div>
+    </div>
+    <nav id="menu" class="oculto">
+      <button data-vista="salon">Salón</button>
+      <button data-vista="caja">Caja</button>
+      <button data-vista="cocina">Cocina</button>
+    </nav>
+    <div id="usuario-actual" class="usuario oculto">
+      <span id="nombre-usuario"></span>
+      <button id="boton-salir" class="boton-salir">Salir</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======== VISTA 0: INICIO DE SESIÓN ======== -->
+    <section id="vista-login" class="vista">
+      <div class="tarjeta tarjeta-login">
+        <h2>Iniciar sesión</h2>
+        <p class="subtitulo">Ingresá con tu usuario de mozo, cajero o cocina</p>
+        <form id="formulario-login">
+          <label class="campo">Usuario
+            <input id="campo-usuario" autocomplete="username" required>
+          </label>
+          <label class="campo">Contraseña
+            <input id="campo-clave" type="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="boton boton-grande">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======== VISTA 1: SALÓN (mozo) ======== -->
+    <section id="vista-salon" class="vista">
+      <div class="titulo-vista">
+        <div>
+          <h2>Mapa de mesas</h2>
+          <p class="subtitulo">Tocá una mesa libre para cargar un pedido</p>
+        </div>
+        <div class="resumen">
+          <span class="chip chip-libre"><i></i><b id="contador-libres">0</b> libres</span>
+          <span class="chip chip-ocupada"><i></i><b id="contador-ocupadas">0</b> ocupadas</span>
+        </div>
+      </div>
+      <div class="plano-scroll">
+        <div class="plano">
+          <!-- Elementos fijos del local -->
+          <div class="ventanal"><span>Ventanales</span></div>
+          <div class="barra"><span>Barra</span></div>
+          <div class="cocina-zona"><span>Cocina</span></div>
+          <div class="entrada"><span>Entrada</span></div>
+          <!-- Mesas (las dibuja app.js) -->
+          <div id="mapa-mesas"></div>
+        </div>
+      </div>
+      <div id="mesas-extra" class="mesas-extra"></div>
+    </section>
+
+    <!-- ======== VISTA 2: CAJA ======== -->
+    <section id="vista-caja" class="vista">
+      <div class="titulo-vista">
+        <div>
+          <h2>Cierre de mesa</h2>
+          <p class="subtitulo">Elegí la mesa que pide la cuenta</p>
+        </div>
+      </div>
+      <div class="tarjeta tarjeta-caja">
+        <label class="campo">Mesa
+          <select id="selector-mesa"></select>
+        </label>
+        <div id="detalle-cuenta"></div>
+        <button id="boton-cobrar" class="boton boton-ok boton-grande oculto">Cobrar</button>
+      </div>
+    </section>
+
+    <!-- ======== VISTA 3: COCINA ======== -->
+    <section id="vista-cocina" class="vista">
+      <div class="titulo-vista">
+        <div>
+          <h2>Cola de preparación</h2>
+          <p class="subtitulo">Del pedido más viejo al más nuevo</p>
+        </div>
+      </div>
+      <div id="cola-cocina"></div>
+    </section>
+
+  </main>
+
+  <!-- ======== VENTANA DE CARGA DE PEDIDO ======== -->
+  <dialog id="ventana-pedido">
+    <h2 id="titulo-pedido"></h2>
+    <p class="subtitulo">Elegí la cantidad de cada producto</p>
+    <div id="lista-productos"></div>
+    <div class="acciones">
+      <button id="boton-cancelar" class="boton boton-gris">Cancelar</button>
+      <button id="boton-enviar" class="boton boton-ok">Enviar pedido</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

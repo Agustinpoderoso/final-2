@@ -1,0 +1,147 @@
+/* =====================================================
+   MORPHI WEB - Estilos
+   Índice: 1 Variables · 2 Base · 3 Encabezado · 4 Títulos
+           5 Componentes · 6 Plano del salón · 7 Caja
+           8 Cocina · 9 Ventana de pedido · 10 Avisos
+   ===================================================== */
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  --principal:     #7b2d26;
+  --libre:         #2aa75f;
+  --ocupada:       #e0483f;
+  --fondo:         #f4f2ef;
+  --superficie:    #ffffff;
+  --texto:         #231d1a;
+  --texto-suave:   #7b726c;
+  --borde:         #e7e2dc;
+  --radio:         14px;
+  --sombra:        0 1px 3px rgba(40,25,15,.08), 0 6px 16px rgba(40,25,15,.05);
+  --sombra-alta:   0 12px 32px rgba(40,25,15,.18);
+}
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--fondo); color: var(--texto); }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 48px; }
+h2 { margin: 0; font-size: 1.5rem; letter-spacing: -.3px; }
+.vista { display: none; }
+.vista.activa { display: block; animation: aparecer .25s ease; }
+.oculto { display: none !important; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 3. ENCABEZADO ---------- */
+#encabezado { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 12px 28px; background: var(--superficie); border-bottom: 1px solid var(--borde); }
+.marca { display: flex; align-items: center; gap: 12px; }
+.marca-logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--principal); color: #fff; font-size: 1.25rem; font-weight: 800; }
+.marca h1 { margin: 0; font-size: 1.1rem; line-height: 1.1; }
+.marca p { margin: 2px 0 0; font-size: .75rem; color: var(--texto-suave); }
+#menu { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--fondo); }
+#menu button { padding: 9px 22px; border: none; border-radius: 9px; background: transparent; color: var(--texto-suave); font-size: .95rem; font-weight: 600; cursor: pointer; transition: all .15s; }
+#menu button:hover { color: var(--texto); }
+#menu button.activo { background: var(--superficie); color: var(--principal); box-shadow: var(--sombra); }
+
+/* ---------- 4. TÍTULOS DE VISTA ---------- */
+.titulo-vista { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.subtitulo { margin: 4px 0 0; color: var(--texto-suave); font-size: .92rem; }
+
+/* ---------- 5. COMPONENTES ---------- */
+.tarjeta { margin-bottom: 12px; padding: 20px; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+.fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--borde); }
+.fila:last-child { border-bottom: none; }
+.boton { padding: 11px 22px; border: none; border-radius: 10px; background: var(--principal); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; transition: transform .1s, filter .15s; }
+.boton:hover { filter: brightness(1.1); }
+.boton:active { transform: scale(.97); }
+.boton-ok   { background: var(--libre); }
+.boton-gris { background: #ebe6e0; color: var(--texto); }
+.boton-grande { padding: 14px 28px; font-size: 1.1rem; }
+.resumen { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); font-size: .88rem; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; }
+.chip-libre i { background: var(--libre); } .chip-ocupada i { background: var(--ocupada); }
+
+/* ---------- 6. PLANO DEL SALÓN ---------- */
+.plano-scroll { overflow-x: auto; padding-bottom: 6px; }
+.plano { position: relative; min-width: 720px; aspect-ratio: 16 / 10; container-type: inline-size;
+  border: 9px solid #3b322d; border-radius: 22px; box-shadow: var(--sombra-alta);
+  background-color: #eee5d9;
+  background-image: repeating-linear-gradient(90deg, rgba(120,90,60,.08) 0 2px, transparent 2px 84px); }
+#mapa-mesas { position: absolute; inset: 0; }
+
+/* Elementos fijos del local */
+.plano > div:not(#mapa-mesas) { position: absolute; display: grid; place-items: center; }
+.plano > div > span { font-size: clamp(.55rem, 1.2cqw, .8rem); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.ventanal { left: -9px; top: 16%; bottom: 16%; width: 9px; background: #a9d4ee; border-radius: 0 4px 4px 0; }
+.ventanal span { position: absolute; left: 16px; writing-mode: vertical-rl; transform: rotate(180deg); color: #6d95ae; }
+.barra { left: 24%; top: 3.5%; width: 40%; height: 9%; border-radius: 10px; background: linear-gradient(#7a5a42, #5f4330); color: #f3e3d0; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+.barra::after { content: ""; position: absolute; left: 4%; right: 4%; top: 112%; height: 22px;
+  background: radial-gradient(circle, #8d6c50 6px, transparent 7px) 0 50% / 12.5% 100% repeat-x; }
+.cocina-zona { right: 2%; top: 3%; width: 21%; height: 15%; border: 2px dashed #b9aa9a; border-radius: 10px; background: rgba(255,255,255,.55); color: #8b7b6b; }
+.entrada { left: 41%; bottom: -9px; width: 18%; height: 9px; background: var(--libre); border-radius: 4px 4px 0 0; }
+.entrada span { position: absolute; bottom: 14px; color: #5d8a6e; }
+
+/* Mesas */
+.mesa { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; border: none; color: #fff; cursor: pointer;
+  transform: translate(-50%, -50%); box-shadow: 0 6px 14px rgba(0,0,0,.22); transition: transform .15s, box-shadow .15s; }
+.mesa:hover { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 10px 22px rgba(0,0,0,.3); }
+.mesa strong { font-size: clamp(.9rem, 2.6cqw, 1.6rem); line-height: 1; }
+.mesa small { margin-top: 2px; font-size: clamp(.5rem, 1.1cqw, .75rem); letter-spacing: .6px; text-transform: uppercase; opacity: .92; }
+.mesa.redonda     { width: 11%;  aspect-ratio: 1;   border-radius: 50%; --s: 25%; }
+.mesa.cuadrada    { width: 8.5%; aspect-ratio: 1;   border-radius: 14%; --s: 34%; }
+.mesa.rectangular { width: 13%;  aspect-ratio: 1.8; border-radius: 10px; --s: 17%; }
+.mesa.libre   { background: var(--libre);   --silla: #8fd5ab; }
+.mesa.ocupada { background: var(--ocupada); --silla: #f0a39d; }
+.silla { position: absolute; width: var(--s); aspect-ratio: 1; border-radius: 35%; background: var(--silla); transform: translate(-50%, -50%); box-shadow: 0 2px 4px rgba(0,0,0,.2); z-index: -1; }
+
+/* Mesas que no figuran en el plano (si se agregan nuevas) */
+.mesas-extra { display: flex; flex-wrap: wrap; gap: 36px; padding-top: 26px; }
+.mesa.extra { position: relative; transform: none; width: 90px; height: 90px; }
+.mesa.extra:hover { transform: scale(1.07); }
+
+/* ---------- 7. CAJA ---------- */
+.tarjeta-caja { max-width: 620px; }
+.campo { display: block; font-weight: 600; color: var(--texto-suave); font-size: .9rem; }
+#selector-mesa { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); font-size: 1.05rem; color: var(--texto); }
+#detalle-cuenta { margin-top: 12px; }
+.total { margin: 16px 0 20px; padding: 16px 20px; border-radius: 12px; background: #eaf7ef; color: #167a42; text-align: right; font-size: 2rem; font-weight: 800; }
+#boton-cobrar { width: 100%; }
+
+/* ---------- 8. COCINA ---------- */
+.tarjeta-plato { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-left: 6px solid var(--principal); }
+.plato-info { display: flex; flex-direction: column; gap: 4px; }
+.plato-nombre { font-size: 1.5rem; }
+.plato-info small { color: var(--texto-suave); }
+.insignia { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: var(--principal); color: #fff; font-size: .85rem; font-weight: 700; }
+.sin-pedidos { padding: 48px 0; text-align: center; font-size: 1.3rem; color: var(--texto-suave); }
+
+/* ---------- 9. VENTANA DE PEDIDO ---------- */
+dialog { width: 460px; max-width: 94vw; padding: 26px; border: none; border-radius: 20px; box-shadow: var(--sombra-alta); }
+dialog[open] { animation: aparecer .2s ease; }
+dialog::backdrop { background: rgba(30,15,10,.5); backdrop-filter: blur(3px); }
+.producto-info { display: flex; flex-direction: column; }
+.producto-info small { color: var(--texto-suave); }
+dialog input[type=number] { width: 84px; padding: 10px; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); font-size: 1.1rem; text-align: center; }
+dialog input[type=number]:focus, #selector-mesa:focus { outline: 2px solid var(--principal); }
+dialog .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+/* ---------- 10. AVISOS ---------- */
+.aviso { position: fixed; top: 84px; right: 24px; z-index: 20; padding: 14px 20px; border-radius: 12px; background: #fff; font-weight: 600; box-shadow: var(--sombra-alta); animation: aparecer .2s ease; }
+.aviso.error { color: #9c2323; border-left: 6px solid var(--ocupada); }
+.aviso.exito { color: #167a42; border-left: 6px solid var(--libre); }
+
+@media (max-width: 640px) {
+  main { padding: 18px 12px 40px; }
+  #encabezado { padding: 10px 14px; }
+  #menu button { padding: 8px 14px; }
+  .tarjeta-plato { flex-direction: column; align-items: stretch; }
+}
+
+/* ---------- 11. LOGIN Y USUARIO ---------- */
+.tarjeta-login { max-width: 420px; margin: 40px auto; padding: 28px; }
+.tarjeta-login form { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+.tarjeta-login input { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); font-size: 1.05rem; color: var(--texto); }
+.tarjeta-login input:focus { outline: 2px solid var(--principal); }
+.usuario { display: flex; align-items: center; gap: 12px; font-size: .9rem; font-weight: 600; color: var(--texto-suave); }
+.boton-salir { padding: 8px 16px; border: 1px solid var(--borde); border-radius: 10px; background: var(--superficie); color: var(--texto); font-weight: 600; cursor: pointer; }
+.boton-salir:hover { background: var(--fondo); }
